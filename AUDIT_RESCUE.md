@@ -1,6 +1,6 @@
 # Rapport d'Audit & Rescue Mobile - PeakClimb
  
-* **Membre(s) du groupe :** ...
+* **Membre(s) du groupe :** Pierre Paquet-Deom
 * **URL GitHub Pages :** https://...
 ---
  
