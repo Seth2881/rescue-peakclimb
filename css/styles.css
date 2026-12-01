@@ -1,6 +1,7 @@
 /* PeakClimb Toulouse - Feuille de style principale */
 
 body {
+  width: 100%;
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
   background-color: #ffffff;
@@ -9,46 +10,49 @@ body {
 }
 
 .page-shell {
-  width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 20px;
 }
 
 /* En-tête et navigation */
 .site-header {
+  width: 100%;
   background-color: #0f172a;
   color: #ffffff;
   padding: 8px 0;
+  display: flex;
+  flex-direction: row;
 }
 
 .header-inner {
-  width: 1120px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  justify-content: space-between;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
   align-items: center;
+  gap: 32px;
 }
 
 .logo {
   color: #f97316;
   font-weight: 800;
-  font-size: 20px;
+  font-size: clamp(3rem, 3.5vw, 4rem);
   text-decoration: none;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .main-nav a {
   color: #e2e8f0;
   text-decoration: none;
-  font-size: 11px;
+  font-size: clamp(1.5rem, 2vw, 2rem);
   padding: 2px 5px;
-  height: 22px;
   line-height: 18px;
 }
 
@@ -65,23 +69,32 @@ body {
 
 /* Section Hero */
 .hero-section {
-  height: 100vh;
-  overflow: hidden;
+  /* height: 100svh; */
+  width: 100%;
   background-color: #f8fafc;
   display: flex;
   align-items: center;
 }
 
 .hero-grid {
+  width: 100%;
+  min-width: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 32px;
   align-items: center;
 }
 
 @keyframes aggressiveBounce {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-8px) scale(1.06); }
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-8px) scale(1.06);
+  }
 }
 
 .live-badge {
@@ -96,18 +109,18 @@ body {
 }
 
 .hero-copy h1 {
-  font-size: 46px;
   line-height: 1.1;
   margin: 16px 0;
+  max-inline-size: 65ch;
 }
 
 .hero-subtitle {
   color: #9ca3af;
   font-size: 15px;
+  max-inline-size: 65ch;
 }
 
 .promo-strip {
-  width: 460px;
   background-color: #ffedd5;
   color: #9a3412;
   padding: 10px 14px;
@@ -146,13 +159,11 @@ body {
 
 .hero-visual img {
   width: 100%;
+  height: auto;
   border-radius: 12px;
 }
 
 /* Sections de contenu */
-.content-section {
-  padding: 48px 0;
-}
 
 .alt-bg {
   background-color: #f3f4f6;
@@ -165,21 +176,22 @@ body {
 
 .main-with-sidebar {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr;
   gap: 28px;
   align-items: start;
 }
 
 .walls-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
 /* Cartes des secteurs */
 .wall-card {
-  display: grid;
-  grid-template-columns: 200px 1fr;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: 14px;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
@@ -218,9 +230,14 @@ body {
   opacity: 1;
 }
 
+.wrapable {
+  overflow-x: scroll;
+  max-width: 100%;
+}
+
 /* Tableau des tarifs */
 .pricing-table {
-  width: 820px;
+  width: 90%;
   border-collapse: collapse;
   background-color: #ffffff;
 }
@@ -240,6 +257,7 @@ body {
 /* Formulaire de rappel */
 .callback-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 16px;
 }
@@ -270,4 +288,47 @@ body {
   padding: 24px 0;
   text-align: center;
   font-size: 13px;
+}
+
+@media (width >=1123px) {
+
+  .hero-section {
+    min-height: 100svh;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+  }
+
+  .header-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .main-with-sidebar {
+    grid-template-columns: 1.3fr 0.6fr;
+  }
+
+  .walls-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (width >=686px) {
+
+  .main-with-sidebar {
+    grid-template-columns: 1.3fr 0.6fr;
+  }
+
+  .walls-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .hero-copy h1 {
+    font-size: 46px;
+  }
 }
