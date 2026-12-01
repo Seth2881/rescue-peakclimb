@@ -23,15 +23,15 @@
  
 ## 2. Preuves mesurées (Lighthouse Mobile & Smartphone réel)
  
-* **Scores Lighthouse Mobile AVANT :** Performance `...` / Accessibilité `...` / Bonnes Pratiques `...`
-* **Scores Lighthouse Mobile APRÈS (sur GitHub Pages) :** Performance `...` / Accessibilité `...` / Bonnes Pratiques `...` *(joindre capture si possible)*
+* **Scores Lighthouse Mobile AVANT :** Performance `75` / Accessibilité `86` / Bonnes Pratiques `96`
+* **Scores Lighthouse Mobile APRÈS (sur GitHub Pages) :** Performance `100` / Accessibilité `95` / Bonnes Pratiques `96` 
 * **Test sur smartphone réel :** modèle + OS + navigateur + constat après déploiement
 ---
  
 ## 3. Deux arbitrages techniques justifiés (2 à 4 lignes chacun)
  
 ### Arbitrage 1 - Ergonomie mobile (navigation, tableau des tarifs ou formulaire)
-*(Expliquez votre choix et pourquoi il fonctionne mieux sur smartphone que les autres options)*
+
  
 ### Arbitrage 2 - Performance ou CSS avancé (images/CLS, `@container`, mode sombre ou PWA)
-*(Expliquez votre choix technique et l'impact concret mesuré)*
+
